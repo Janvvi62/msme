@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSME Raksha Admin</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#182333;margin:0}.wrap{max-width:1050px;margin:35px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:#657286}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:24px 0}.card{background:white;border:1px solid #e2e8f0;border-radius:13px;padding:20px}.value{font-size:28px;font-weight:bold;margin-top:8px}table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:13px;border-bottom:1px solid #e7edf4}th{background:#edf3f9}button{padding:9px 14px;border:0;border-radius:8px;background:#173d70;color:white;cursor:pointer}@media(max-width:600px){table{font-size:13px}.value{font-size:23px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div><h1>MSME Raksha — Admin Panel</h1><p class="muted">Platform-level overview. Business invoice and buyer communication details are not exposed here.</p></div>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Log out</button></form></div>
+<section class="grid">
+<div class="card">Registered business accounts<div class="value">{{ stats.businesses }}</div></div>
+<div class="card">Total invoices<div class="value">{{ stats.invoices }}</div></div>
+<div class="card">Overdue invoices<div class="value">{{ stats.overdue }}</div></div>
+<div class="card">Outstanding value<div class="value">₹{{ '%.2f'|format(stats.outstanding) }}</div></div>
+</section>
+<h2>Recent business registrations</h2><p class="muted">Limited to 100 recent accounts. No email addresses, phone numbers, invoice numbers or buyer names are displayed.</p>
+<table><thead><tr><th>Business</th><th>Enterprise category</th><th>Registered</th></tr></thead><tbody>
+{% for account in accounts %}<tr><td>{{ account.business_name }}</td><td>{{ account.enterprise_type }}</td><td>{{ account.created_at }}</td></tr>{% else %}<tr><td colspan="3">No business accounts registered yet.</td></tr>{% endfor %}
+</tbody></table>
+<p class="muted">Statistics are operational summaries, not official MSME statistics. Use this panel only with authorised administrator credentials.</p>
+</main></body></html>
